@@ -1,0 +1,38 @@
+{
+  "name": "miosalon-smoke-test-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright TypeScript automation suite for MioSalon appointment and billing smoke & regression testing",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test --project=chromium",
+    "test:unit": "playwright test --project=unit",
+    "test:stage1": "playwright test --project=unit tests/unit/00-stage1-foundation.spec.ts",
+    "test:stage2": "playwright test --project=unit tests/unit/01-stage2-pom-contract.spec.ts",
+    "test:auth": "playwright test --project=chromium tests/01-auth-branch.spec.ts",
+    "test:appt": "playwright test --project=chromium tests/02-appointment.spec.ts",
+    "test:reports": "playwright test --project=chromium tests/03-reports-service.spec.ts",
+    "test:billing": "playwright test --project=chromium tests/04-billing-invoice.spec.ts",
+    "test:sales": "playwright test --project=chromium tests/05-sales-edit-bill.spec.ts",
+    "test:e2e": "playwright test --project=chromium tests/smoke-e2e.spec.ts",
+    "e2e:qa": "ENV=qa playwright test --project=chromium tests/smoke-e2e.spec.ts",
+    "e2e:dev": "ENV=dev playwright test --project=chromium tests/smoke-e2e.spec.ts",
+    "e2e:prod": "ENV=prod playwright test --project=chromium tests/smoke-e2e.spec.ts",
+    "test:qa": "ENV=qa playwright test --project=chromium",
+    "test:dev": "ENV=dev playwright test --project=chromium",
+    "test:prod": "ENV=prod playwright test --project=chromium",
+    "smoke:qa": "ENV=qa playwright test --project=chromium --grep @smoke",
+    "smoke:dev": "ENV=dev playwright test --project=chromium --grep @smoke",
+    "smoke:prod": "ENV=prod playwright test --project=chromium --grep @smoke",
+    "regression:qa": "ENV=qa playwright test --project=chromium --grep \"@smoke|@regression\"",
+    "regression:dev": "ENV=dev playwright test --project=chromium --grep \"@smoke|@regression\"",
+    "regression:prod": "ENV=prod playwright test --project=chromium --grep \"@smoke|@regression\"",
+    "tc:sync": "python3 scripts/update_tc_excel.py --sync-from-tests",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.2"
+  }
+}

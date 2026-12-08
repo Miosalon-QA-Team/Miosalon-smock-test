@@ -1,0 +1,144 @@
+{
+  "defaultEnv": "qa",
+  "environments": {
+    "qa": {
+      "name": "QA",
+      "baseUrl": "https://qa.miostack.com",
+      "loginUrl": "https://qa.miostack.com/login",
+      "loginPath": "/login",
+      "appointmentPath": "/product/feature/appointment",
+      "reportsPath": "/product/feature/reports/appointment_and_sales",
+      "username": "svpsmockautomation@waffor.com",
+      "password": "1",
+      "outletId": "780655",
+      "cookies": [
+        {
+          "name": "scp",
+          "value": "1",
+          "domain": "qa.miostack.com",
+          "path": "/",
+          "secure": true,
+          "httpOnly": false
+        }
+      ]
+    },
+    "dev": {
+      "name": "Dev",
+      "baseUrl": "https://dev.miostack.com",
+      "loginUrl": "https://dev.miostack.com/login",
+      "loginPath": "/login",
+      "appointmentPath": "/product/feature/appointment",
+      "reportsPath": "/product/feature/reports/appointment_and_sales",
+      "username": "svpsmockautomation@waffor.com",
+      "password": "1",
+      "outletId": "780655",
+      "cookies": [
+        {
+          "name": "scp",
+          "value": "1",
+          "domain": "dev.miostack.com",
+          "path": "/",
+          "secure": true,
+          "httpOnly": false
+        }
+      ]
+    },
+    "prod": {
+      "name": "Prod",
+      "baseUrl": "https://www.miosalon.com",
+      "loginUrl": "https://www.miosalon.com/login",
+      "loginPath": "/login",
+      "appointmentPath": "/product/feature/appointment",
+      "reportsPath": "/product/feature/reports/appointment_and_sales",
+      "username": "svpsmockautomation@waffor.com",
+      "password": "1",
+      "outletId": "774739",
+      "cookies": [
+        {
+          "name": "scp",
+          "value": "1",
+          "domain": "www.miosalon.com",
+          "path": "/",
+          "secure": true,
+          "httpOnly": false
+        }
+      ]
+    }
+  },
+  "sharedTestData": {
+    "branch": {
+      "name": "SVP Salon",
+      "outletId": "780655",
+      "location": "vppp, Chennai"
+    },
+    "client": {
+      "name": "Vinoth S",
+      "countryCode": "+91",
+      "mobile": "9940810382",
+      "clientId": "45434534",
+      "email": "vinothpandian@waffor.com"
+    },
+    "services": {
+      "primary": {
+        "name": "Hair Cut",
+        "durationMins": 60,
+        "price": 100,
+        "taxPercent": 10,
+        "staff": "Rita",
+        "resource": "Room 1"
+      },
+      "secondary": {
+        "name": "Hair Colouring",
+        "durationMins": 60,
+        "price": 250,
+        "taxPercent": 10,
+        "staff": "John",
+        "resource": "Room 2"
+      }
+    },
+    "scheduling": {
+      "useCurrentDate": true,
+      "useCurrentTime": true,
+      "dateFormat": "DD MMM, YYYY",
+      "timeSlotStrategy": "current_or_next_available"
+    }
+  },
+  "validationRules": [
+    {
+      "id": "1.A.1",
+      "screen": "Appointment Summary Card Popup",
+      "description": "Verify 'Processing' label is NOT displayed on the Appointment Summary card popup.",
+      "alertOn": "If 'Processing' label is shown, capture screenshot and notify immediately."
+    },
+    {
+      "id": "1.A.2",
+      "screen": "Appointment Summary Card Popup",
+      "description": "Verify both 'Edit' and 'Raise Sale' buttons are visible on the Appointment Summary card popup.",
+      "alertOn": "If either 'Edit' or 'Raise Sale' is not displayed, capture screenshot and notify immediately."
+    },
+    {
+      "id": "1.B.1",
+      "screen": "Reports -> Service List",
+      "description": "Verify newly created appointment details appear and 'Paid Status' is 'Unpaid' (not 'Unprocessing').",
+      "alertOn": "If details are missing or 'Paid Status' shows 'Unprocessing', capture screenshot and notify immediately."
+    },
+    {
+      "id": "2.A.1",
+      "screen": "Billing (Quick Sale)",
+      "description": "After clicking 'Raise Sale', verify navigation succeeds and Customer, Service, Staff, and Price details match.",
+      "alertOn": "If navigation fails or any Customer, Service, Staff, or Price detail is missing/incorrect, capture screenshot and notify immediately."
+    },
+    {
+      "id": "2.B.1",
+      "screen": "Invoice",
+      "description": "After checkout, verify generated Invoice loads and displays Customer Name, Mobile Number, and Service details.",
+      "alertOn": "If Invoice fails to load or any Customer Name, Mobile Number, or Service detail is missing/incorrect, capture screenshot and notify immediately."
+    },
+    {
+      "id": "2.C.1",
+      "screen": "Reports -> Sales List",
+      "description": "Verify 'Action' column for the generated invoice displays 'Edit' (and not 'Unprocessing').",
+      "alertOn": "If 'Action' displays 'Unprocessing' or fails to show 'Edit', capture screenshot and notify immediately."
+    }
+  ]
+}
